@@ -6,7 +6,7 @@
     <div id="nav-panel-search" x-ref="searchPanel" x-show="isOpen('search')" x-cloak x-transition.opacity.duration.150ms class="absolute top-full right-0 z-50 mt-2 w-80 rounded-box border border-base-300 bg-base-100 p-4 text-base-content shadow-lg">
         <% uncached %><% include Includes/Nav/SearchForm %><% end_uncached %>
         <% if $MenuType('Quick Links') %>
-            <p class="mt-4 mb-1 text-xs font-semibold tracking-wide uppercase opacity-60"><%t Silverwind.QuickLinks 'Quick links' %></p>
+            <p class="mt-4 mb-1 text-xs font-semibold tracking-wide uppercase opacity-70"><%t Silverwind.QuickLinks 'Quick links' %></p>
             <ul class="menu w-full p-0">
                 <% loop $MenuType('Quick Links') %>
                     <% loop $MenuItems %>

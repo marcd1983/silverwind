@@ -11,7 +11,7 @@
         <% loop $MenuType('Footer') %>
             <% if $MenuItems %>
                 <nav aria-label="$Name.ATT">
-                    <h2 class="footer-title mb-3">$Name.XML</h2>
+                    <h2 class="footer-title mb-3 opacity-80">$Name.XML</h2>
                     <ul class="space-y-2">
                         <% loop $MenuItems %>
                             <li><a href="$URL" class="link link-hover opacity-90"<% if $OpenInNew %> target="_blank" rel="noopener noreferrer"<% end_if %>>$Title.XML</a></li>
@@ -24,7 +24,7 @@
         <% if $SiteConfig.ThemeFooterLocations != 'hide' %>
         <% loop $Locations %>
                 <div>
-                    <h2 class="footer-title mb-3"><%t Silverwind.ContactUs 'Contact us' %></h2>
+                    <h2 class="footer-title mb-3 opacity-80"><%t Silverwind.ContactUs 'Contact us' %></h2>
                     <address class="space-y-1 not-italic opacity-90">
                         <% if $LocationName %><strong class="block">$LocationName.XML</strong><% end_if %>
                         <% if $Address %><span class="block">$Address.XML</span><% end_if %>
