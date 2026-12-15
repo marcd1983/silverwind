@@ -57,6 +57,16 @@
  */
 @layer utilities {
   /*
+   * A plain outline button (no colour modifier) follows the text colour
+   * around it. daisyUI fixes it to base-content, which is invisible on dark
+   * heroes, ribbons and footers. Hover keeps daisyUI's filled look.
+   */
+  .btn-outline:not(.btn-primary, .btn-secondary, .btn-accent, .btn-neutral, .btn-info, .btn-success, .btn-warning, .btn-error):not(:hover) {
+    color: inherit;
+    --btn-border: currentColor;
+  }
+
+  /*
    * Rich text in a toned block. .prose sets its own colour variables (in
    * this layer, from the typography plugin and theme), so the tone has to
    * be applied on the .prose element itself, with higher specificity.
