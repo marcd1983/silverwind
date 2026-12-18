@@ -14,7 +14,7 @@
     <% if not $HideParentCard %>
         <% if $Photo %>
             <a href="$Link" class="group block"<% if $OpenInNew %> target="_blank" rel="noopener noreferrer"<% end_if %>>
-                <img src="$Photo.FocusFill(480,320).URL" alt="" width="480" height="320" class="aspect-[3/2] w-full rounded-box object-cover" loading="lazy">
+                <picture class="contents"><% include WebPSources Image=$Photo.FocusFill(480,320) %><img src="$Photo.FocusFill(480,320).URL" alt="" width="480" height="320" class="aspect-[3/2] w-full rounded-box object-cover" loading="lazy"></picture>
                 <span class="mt-3 block font-semibold group-hover:underline"><%t Silverwind.ViewAll 'View all {title}' title=$MenuTitle.XML %> &rarr;</span>
             </a>
         <% end_if %>

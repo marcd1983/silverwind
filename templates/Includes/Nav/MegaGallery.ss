@@ -4,7 +4,7 @@
         <li>
             <a href="$Link" class="group block"<% if $OpenInNew %> target="_blank" rel="noopener noreferrer"<% end_if %>>
                 <% if $Photo %>
-                    <img src="$Photo.FocusFill(480,320).URL" alt="" width="480" height="320" class="aspect-[3/2] w-full rounded-box object-cover transition group-hover:opacity-90" loading="lazy">
+                    <picture class="contents"><% include WebPSources Image=$Photo.FocusFill(480,320) %><img src="$Photo.FocusFill(480,320).URL" alt="" width="480" height="320" class="aspect-[3/2] w-full rounded-box object-cover transition group-hover:opacity-90" loading="lazy"></picture>
                 <% else %>
                     <span class="block aspect-[3/2] w-full rounded-box bg-base-200"></span>
                 <% end_if %>

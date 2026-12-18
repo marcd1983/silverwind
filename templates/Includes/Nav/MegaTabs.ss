@@ -4,7 +4,7 @@
         <div role="tablist" aria-orientation="vertical" class="flex flex-col gap-1">
             <% loop $Children %>
                 <button type="button" role="tab" id="nav-tab-$ID" aria-controls="nav-tabpanel-$ID" :aria-selected="tab === '$ID'" @click="tab = '$ID'" @mouseenter="tab = '$ID'" @focus="tab = '$ID'" class="flex items-center gap-3 rounded-field px-3 py-2 text-left transition" :class="tab === '$ID' ? 'bg-base-200 font-semibold' : 'hover:bg-base-200'">
-                    <% if $Photo %><img src="$Photo.FocusFill(64,64).URL" alt="" width="32" height="32" class="size-8 rounded-full object-cover" loading="lazy"><% end_if %>
+                    <% if $Photo %><picture class="contents"><% include WebPSources Image=$Photo.FocusFill(64,64) %><img src="$Photo.FocusFill(64,64).URL" alt="" width="32" height="32" class="size-8 rounded-full object-cover" loading="lazy"></picture><% end_if %>
                     $MenuTitle.XML
                 </button>
             <% end_loop %>
@@ -21,7 +21,7 @@
         <div role="tabpanel" id="nav-tabpanel-$ID" aria-labelledby="nav-tab-$ID" x-show="tab === '$ID'"<% if not $IsFirst %> x-cloak<% end_if %> class="grid items-start gap-6 md:grid-cols-2">
             <% if $Photo %>
                 <a href="$Link" tabindex="-1"<% if $OpenInNew %> target="_blank" rel="noopener noreferrer"<% end_if %>>
-                    <img src="$Photo.FocusFill(800,450).URL" alt="" width="800" height="450" class="aspect-video w-full rounded-box object-cover" loading="lazy">
+                    <picture class="contents"><% include WebPSources Image=$Photo.FocusFill(800,450) %><img src="$Photo.FocusFill(800,450).URL" alt="" width="800" height="450" class="aspect-video w-full rounded-box object-cover" loading="lazy"></picture>
                 </a>
             <% end_if %>
             <div>

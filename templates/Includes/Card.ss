@@ -2,7 +2,7 @@
     <% if $Photo %>
         <figure>
             <a href="$Link" tabindex="-1"<% if $OpenInNew %> target="_blank" rel="noopener noreferrer"<% end_if %>>
-                <img src="$Photo.FocusFill(600,400).URL" alt="" width="600" height="400" class="aspect-[3/2] w-full object-cover" loading="lazy">
+                <picture class="contents"><% include WebPSources Image=$Photo.FocusFill(600,400) %><img src="$Photo.FocusFill(600,400).URL" alt="" width="600" height="400" class="aspect-[3/2] w-full object-cover" loading="lazy"></picture>
             </a>
         </figure>
     <% end_if %>
