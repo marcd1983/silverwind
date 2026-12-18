@@ -1,6 +1,8 @@
-<%-- Overrides innoweb/silverstripe-cookie-consent's include; behaviour lives in src/js/components/cookie-consent.js --%>
+<%-- Overrides innoweb/silverstripe-cookie-consent's include; behaviour lives in src/js/components/cookie-consent.js.
+     x-cloak: a statically cached page always contains the banner (it's rendered without the visitor's
+     cookie); hidden until the script has checked for consent, so returning visitors don't see it flash --%>
 <% if $PromptCookieConsent %>
-<div x-data="cookieConsent" x-show="visible" x-transition.opacity role="dialog" aria-labelledby="cookieconsent-title"
+<div x-data="cookieConsent" x-show="visible" x-cloak x-transition.opacity role="dialog" aria-labelledby="cookieconsent-title"
      class="fixed inset-x-0 bottom-0 z-50 p-4"
      data-cookie="$CookieConsentCookieName" data-expiry="$CookieConsentCookieExpiry"<% if $AdditionalDomainsCookiesEnabled %> data-additional-host-links="<% loop $AdditionalHosts %>$BaseLink<% if not $IsLast %>,<% end_if %><% end_loop %>"<% end_if %>>
     <div class="card mx-auto max-w-3xl border border-base-300 bg-base-100 shadow-xl">
